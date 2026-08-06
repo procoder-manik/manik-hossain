@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode so we can toggle .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Global base styles ---- */
+@layer base {
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-800 transition-colors duration-300;
+  }
+
+  .dark body,
+  .dark {
+    @apply bg-gray-950 text-gray-200;
+  }
+}
+
+/* ---- Utility helpers ---- */
+@layer utilities {
+  /* Glassmorphism card */
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-lg;
+  }
+  .dark .glass {
+    @apply bg-gray-800/60 border-white/10;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-600 to-sky-500;
+  }
+  .dark .gradient-text {
+    @apply from-purple-400 to-sky-400;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
